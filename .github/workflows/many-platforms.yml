@@ -612,7 +612,7 @@ jobs:
         run: |
           export CPPFLAGS="-Wall"
           : "Avoid error due to symlink in actions/upload-artifact step."
-          export cl_cv_prog_LN_S_works=no
+          export cl_cv_prog_LN_S="cp -p"
           ./build-on.sh '${{ env.package }}' '' 'make' '/usr' '${{ env.libsigsegv }} ${{ env.libffcall }}'
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
