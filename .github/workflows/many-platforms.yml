@@ -121,7 +121,13 @@ jobs:
         with:
           name: logs-linux-gnu-ubuntu
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -168,7 +174,13 @@ jobs:
         with:
           name: logs-linux-gnu-centos
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -216,7 +228,13 @@ jobs:
         with:
           name: logs-linux-gnu-alma
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -260,7 +278,13 @@ jobs:
         with:
           name: logs-linux-alpine
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -306,7 +330,13 @@ jobs:
         with:
           name: logs-${{ matrix.os }}
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -355,7 +385,13 @@ jobs:
         with:
           name: logs-freebsd
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -405,7 +441,13 @@ jobs:
         with:
           name: logs-netbsd
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -457,7 +499,13 @@ jobs:
         with:
           name: logs-openbsd
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -507,7 +555,13 @@ jobs:
         with:
           name: logs-solaris11
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -555,7 +609,13 @@ jobs:
         with:
           name: logs-solaris11-omnios
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -621,7 +681,13 @@ jobs:
         with:
           name: logs-cygwin${{ matrix.bitness }}
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -688,7 +754,13 @@ jobs:
         with:
           name: logs-mingw${{ matrix.bitness }}
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -793,7 +865,13 @@ jobs:
         with:
           name: logs-msvc${{ matrix.bitness }}
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -873,7 +951,13 @@ jobs:
         with:
           name: logs-mingw-${{ matrix.cpu }}-${{ matrix.crt }}-${{ matrix.compiler }}
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -915,7 +999,13 @@ jobs:
         with:
           name: logs-sanitized
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
@@ -963,7 +1053,13 @@ jobs:
         with:
           name: logs-newest-clang
           path: |
+            ${{ env.libsigsegv }}/config.cache
+            ${{ env.libsigsegv }}/config.log
+            ${{ env.libsigsegv }}/config.status
             ${{ env.libsigsegv }}/log[124]
+            ${{ env.libffcall }}/config.cache
+            ${{ env.libffcall }}/config.log
+            ${{ env.libffcall }}/config.status
             ${{ env.libffcall }}/log[124]
             ${{ env.package }}-*/build/config.cache
             ${{ env.package }}-*/build/config.log
