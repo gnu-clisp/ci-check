@@ -537,7 +537,7 @@ jobs:
           prepare: |
             : "Install Solaris packages"
             : "List of packages: http://pkg.oracle.com/solaris/release/en/index.shtml"
-            set +e; pkg install gnu-make; ret=$?; test $ret = 0 || test $ret = 4
+            set +e; pkg install gcc-c++ gnu-make; ret=$?; test $ret = 0 || test $ret = 4
           run: |
             set -x
             uname -a
@@ -547,6 +547,7 @@ jobs:
             ls -l
             export CPPFLAGS="-Wall"
             export CC="gcc -m64"
+            export CXX="g++ -m64"
             ./build-on.sh '${{ env.package }}' '' 'gmake' "$HOME" '${{ env.libsigsegv }} ${{ env.libffcall }}'
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
@@ -726,7 +727,7 @@ jobs:
           platform: x86_64
           # Install Cygwin packages.
           # List of packages: https://cygwin.com/packages/package_list.html
-          packages: ${{ matrix.bitness == 32 && 'mingw64-i686-gcc-core mingw64-i686-headers mingw64-i686-runtime' || 'mingw64-x86_64-gcc-core mingw64-x86_64-headers mingw64-x86_64-runtime' }} make
+          packages: ${{ matrix.bitness == 32 && 'mingw64-i686-gcc-core mingw64-i686-gcc-g++ mingw64-i686-headers mingw64-i686-runtime' || 'mingw64-x86_64-gcc-core mingw64-x86_64-gcc-g++ mingw64-x86_64-headers mingw64-x86_64-runtime' }} make
       - name: cygcheck
         run: cygcheck -V
       - name: cygcheck
@@ -746,6 +747,7 @@ jobs:
           PATH=/usr/${{ matrix.bitness == 32 && 'i686' || 'x86_64' }}-w64-mingw32/sys-root/mingw/bin:$PATH
           export CPPFLAGS="-Wall"
           export CC=${{ matrix.bitness == 32 && 'i686' || 'x86_64' }}-w64-mingw32-gcc
+          export CXX=${{ matrix.bitness == 32 && 'i686' || 'x86_64' }}-w64-mingw32-g++
           ./build-on.sh '${{ env.package }}' '--host=${{ matrix.bitness == 32 && 'i686' || 'x86_64' }}-w64-mingw32' 'make' '/usr/${{ matrix.bitness == 32 && 'i686' || 'x86_64' }}-w64-mingw32/sys-root/mingw' '${{ env.libsigsegv }} ${{ env.libffcall }}'
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
@@ -852,6 +854,7 @@ jobs:
           win32_target=_WIN32_WINNT_WINXP
           export CPPFLAGS="-D_WIN32_WINNT=$win32_target"
           export CC="`pwd`/compile cl -nologo"; export CFLAGS="-MD -O2"
+          export CXX="`pwd`/compile cl -nologo"; export CXXFLAGS="-MD -O2"
           export LD="link"
           export NM="dumpbin -symbols"
           export STRIP=":"
@@ -942,7 +945,7 @@ jobs:
           set -x
           export CPPFLAGS="-Wall"
           export CC=${{ matrix.compiler }}
-          : "TODO: port libffcall to Windows/arm64"
+          export CXX=${{ case(matrix.compiler == 'clang', 'clang++', 'g++') }}
           ./build-on.sh '${{ env.package }}' '--host=${{ case(matrix.cpu == 'arm64', 'aarch64', 'x86_64') }}-w64-mingw32' 'make' '${{ case(matrix.cpu == 'arm64', '/clangarm64', matrix.compiler == 'clang', '/clang64', matrix.crt == 'ucrt', '/ucrt64', '/mingw64') }}' '${{ env.libsigsegv }} ${{ env.libffcall }}'
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
@@ -991,6 +994,8 @@ jobs:
           export CPPFLAGS="-Wall -DSANITIZE_UNDEFINED"
           export CC="clang -fsanitize=undefined,signed-integer-overflow,shift,integer-divide-by-zero,bounds -fno-sanitize-recover=undefined"
           export CFLAGS="-O0 -fno-omit-frame-pointer -ggdb"
+          export CXX="clang++ -fsanitize=undefined,signed-integer-overflow,shift,integer-divide-by-zero,bounds -fno-sanitize-recover=undefined"
+          export CXXFLAGS="-O0 -fno-omit-frame-pointer -ggdb"
           ./build-on.sh '${{ env.package }}' '' 'make' "$HOME" '${{ env.libsigsegv }}'
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
@@ -1045,6 +1050,7 @@ jobs:
             ls -l
             export CPPFLAGS="-Wall"
             export CC=clang
+            export CXX=clang++
             ./build-on.sh '${{ env.package }}' '' 'make' '/usr/local' '${{ env.libsigsegv }} ${{ env.libffcall }}'
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
