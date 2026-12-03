@@ -30,6 +30,10 @@ set -x
 for prereq in $prerequisites; do
   tar xfz $prereq.tar.gz
   cd $prereq
+  case $prereq in
+    libffcall*)
+      sed -i -e '10208 { s/^/set -x/; }' configure ;;
+  esac
   # --disable-shared avoids problem 1) with rpath on ELF systems, 2) with DLLs on Windows.
   ./configure $configure_options --disable-shared --prefix="$prefix" > log1 2>&1; rc=$?; cat log1; test $rc = 0 || exit 1
   $make > log2 2>&1; rc=$?; cat log2; test $rc = 0 || exit 1
