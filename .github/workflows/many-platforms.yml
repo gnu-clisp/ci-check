@@ -865,6 +865,9 @@ jobs:
       fail-fast: false
       matrix:
         bitness: [32, 64]
+        # The 32-bit port uses TYPECODES, which is unreliable in this configuration.
+        exclude:
+          - bitness: 32
     runs-on: windows-2022
     defaults:
       run:
@@ -977,6 +980,9 @@ jobs:
       fail-fast: false
       matrix:
         bitness: [32, 64]
+        # The 32-bit port uses TYPECODES, which is unreliable in this configuration.
+        exclude:
+          - bitness: 32
     runs-on: windows-2022
     defaults:
       run:

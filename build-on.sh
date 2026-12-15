@@ -58,13 +58,7 @@ $make > log2 2>&1; rc=$?; cat log2; test $rc = 0 || exit 1
 
 # Run the tests.
 $make check > log3 2>&1; rc=$?; cat log3; test $rc = 0 || exit 1
-
-# saveinitmem appears to create broken images in the MSVC 32-bit mode builds.
-case "$prefix" in
-  /usr/local/msvc*32) ;;
-  *) $make extracheck > log4 2>&1; rc=$?; cat log4; test $rc = 0 || exit 1 ;;
-esac
-
+$make extracheck > log4 2>&1; rc=$?; cat log4; test $rc = 0 || exit 1
 $make base-mod-check > log5 2>&1; rc=$?; cat log5; test $rc = 0 || exit 1
 
 cd ..
